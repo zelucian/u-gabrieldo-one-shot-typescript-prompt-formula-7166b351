@@ -29,10 +29,21 @@ FORMULA = (
 )
 
 
-def main() -> None:
+def build_entry() -> str:
+    """Return the entry text: the one-shot TypeScript prompt formula."""
+    return FORMULA
+
+
+def write_entry(text: str) -> Path:
+    """Write text to $OUTPUT_DIR/entry.txt (default /output); return its path."""
     out = Path(os.environ.get("OUTPUT_DIR", "/output")) / "entry.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(FORMULA, encoding="utf-8")
+    out.write_text(text, encoding="utf-8")
+    return out
+
+
+def main() -> None:
+    write_entry(build_entry())
 
 
 if __name__ == "__main__":
